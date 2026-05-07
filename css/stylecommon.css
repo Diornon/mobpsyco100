@@ -1,0 +1,371 @@
+@font-face {
+  font-family: "comic";
+  src: url("../fonts/anime_ace_bb/animeace2_reg.ttf");
+}
+
+@font-face {
+  font-family: "Mob_psyco100";
+  src: url("../fonts/mob-psycho/mob-psycho-font.ttf");
+}
+
+* {
+  --inicio: #ff2e93;
+  --serie: #00bfff;
+  --mob: #6c5ce7;
+  --hoyuelo: #2aff8f;
+  --reigen: #f4c430;
+  --otros: #c1121f;
+}
+
+body {
+  display: flex;
+  background: black;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow-x: hidden;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.title {
+  color: #fffcfc;
+  font-size: clamp(2.5rem, 8vw, 6.25rem);
+  width: 100%;
+  font-family: "Mob_psyco100";
+  text-align: center;
+  text-transform: capitalize;
+  letter-spacing: 2px;
+  margin: 0;
+  margin-top: 20px;
+  padding: 0 1rem;
+}
+
+.subtitle {
+  color: #fffcfc;
+  font-family: "Mob_psyco100";
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 3.125rem);
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.main_container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.main_container > img {
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  margin: 10px;
+  height: auto;
+}
+
+.commun_container {
+  background: #fffcfc;
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+  width: 100%;
+  height: auto;
+  flex: 1 1 300px;
+}
+
+.commun_container > * {
+  margin: 20px;
+  color: black;
+}
+
+.commun_container > p {
+  font-size: clamp(1rem, 2vw, 1.5625rem);
+  font-family: "comic";
+  letter-spacing: 0.9px;
+  line-height: 1.6;
+}
+
+.commun_container > h1 {
+  font-family: "Mob_psyco100";
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 3.125rem);
+  padding-top: 10px;
+  margin: 0;
+}
+
+h1 a {
+  display: block;
+  text-decoration: none;
+  background: rgb(0, 0, 0);
+  color: #ffffff;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  justify-self: center;
+  border: 2px solid rgb(250, 250, 250);
+  padding: clamp(12px, 2vw, 24px);
+  font-size: clamp(1.25rem, 3vw, 3.125rem);
+  box-shadow: 5px 5px #fffcff;
+}
+
+.topnav {
+  padding: 0;
+  font-size: 17px;
+  top: 0;
+  left: 0;
+  justify-content: left;
+  position: fixed;
+  z-index: 1000;
+}
+
+.items-nav {
+  display: none;
+  gap: 2rem;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  flex-direction: column;
+}
+
+li {
+  width: 320px;
+}
+
+a {
+  display: block;
+  text-decoration: none;
+  background-color: rgb(0, 0, 0);
+  color: #ffffff;
+  border: 2px solid white;
+  box-shadow: 5px 5px black;
+  width: 200px;
+  text-align: center;
+  justify-self: center;
+  padding: 24px;
+}
+
+.burguer-menu {
+  position: absolute;
+  font-size: 28px;
+  top: 30px;
+  padding: 20px;
+  border-radius: 0px 50px 50px 0px;
+  background-color: #ffffff;
+  left: 0px;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  user-select: none;
+}
+
+#finalContainer {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5rem;
+  width: 80%;
+  margin-bottom: 20px;
+}
+
+#finalContainer > h1 {
+  margin: 0px;
+}
+
+#back-btn {
+  font-size: 28px;
+  width: 90%;
+  padding: 2rem;
+  background-color: rgb(0, 0, 0);
+  color: #ffffff;
+  border: 2px solid white;
+  box-shadow: 5px 5px rgb(255, 255, 255);
+  cursor: pointer;
+}
+
+.burguer-menu:hover ~ .items-nav,
+.items-nav:hover {
+  display: flex;
+  padding: 50px;
+  border-radius: 0px 0px 50px 0px;
+  background: #ffffff;
+}
+
+li:nth-child(1) a:hover,
+.topnav:has(li:nth-child(1) a:hover) .burguer-menu {
+  border: 2px solid var(--inicio);
+  box-shadow: 5px 5px var(--inicio);
+  text-shadow: 1px 1px var(--inicio);
+}
+
+li:nth-child(2):has(a:hover) a,
+.topnav:has(li:nth-child(2) a:hover) .burguer-menu {
+  border: 2px solid var(--serie);
+  box-shadow: 5px 5px var(--serie);
+  text-shadow: 1px 1px var(--serie);
+}
+
+li:nth-child(3):has(a:hover) a,
+.topnav:has(li:nth-child(3) a:hover) .burguer-menu {
+  border: 2px solid var(--mob);
+  box-shadow: 5px 5px var(--mob);
+  text-shadow: 1px 1px var(--mob);
+}
+
+li:nth-child(4):has(a:hover) a,
+.topnav:has(li:nth-child(4) a:hover) .burguer-menu {
+  border: 2px solid var(--reigen);
+  box-shadow: 5px 5px var(--reigen);
+  text-shadow: 1px 1px var(--reigen);
+}
+
+li:nth-child(5):has(a:hover) a,
+.topnav:has(li:nth-child(5) a:hover) .burguer-menu {
+  border: 2px solid var(--hoyuelo);
+  box-shadow: 5px 5px var(--hoyuelo);
+  text-shadow: 1px 1px var(--hoyuelo);
+}
+
+li:nth-child(6):has(a:hover) a,
+.topnav:has(li:nth-child(6) a:hover) .burguer-menu {
+  border: 2px solid var(--otros);
+  box-shadow: 5px 5px var(--otros);
+  text-shadow: 1px 1px var(--otros);
+}
+
+.topnav a:hover {
+  background-color: #fffcfc;
+  color: black;
+  visibility: visible;
+}
+
+.burguer-menu:hover {
+  background-color: black;
+  color: #fffcfc;
+}
+
+#statico {
+  width: 100%;
+}
+
+.topnav:has(.items-nav:hover) .burguer-menu {
+  background-color: black;
+  color: #fffcfc;
+}
+
+/* --- Tablet: 768px --- */
+@media (max-width: 768px) {
+  .main_container {
+    width: 95%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #back-btn {
+    padding: 1.5rem;
+  }
+
+  .main_container > img {
+    max-width: 100%;
+    margin: 8px 0;
+  }
+
+  .commun_container {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  #finalContainer {
+    width: 95%;
+  }
+
+  .burguer-menu {
+    top: 20px;
+    padding: 14px 16px;
+    font-size: 22px;
+  }
+
+  .burguer-menu:hover ~ .items-nav,
+  .items-nav:hover {
+    padding: 30px 20px;
+  }
+
+  li {
+    width: 230px;
+  }
+
+  li a {
+    width: 130px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(2rem, 10vw, 2, 5rem);
+    letter-spacing: 1px;
+    margin-top: 12px;
+  }
+  #back-btn {
+    padding: 0.5rem;
+  }
+
+  .subtitle {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+  }
+
+  .main_container {
+    width: 100%;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .commun_container > * {
+    margin: 12px;
+  }
+
+  #finalContainer {
+    width: 95%;
+  }
+
+  .commun_container > p {
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  }
+
+  .commun_container > h1 {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+  }
+
+  h1 a {
+    padding: 12px 8px;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    box-shadow: 3px 3px #fffcff;
+  }
+
+  li {
+    width: 200px;
+  }
+
+  li a {
+    width: 90px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .burguer-menu {
+    top: 12px;
+    padding: 10px 12px;
+    font-size: 18px;
+  }
+
+  .burguer-menu:hover ~ .items-nav,
+  .items-nav:hover {
+    padding: 20px 14px;
+    gap: 1rem;
+  }
+}

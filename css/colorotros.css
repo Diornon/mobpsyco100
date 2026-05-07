@@ -1,0 +1,21 @@
+img {
+  box-shadow: 5px 5px var(--color-primary);
+}
+
+.title,
+.subtitle {
+  text-shadow: 5px 5px var(--color-primary);
+}
+
+h1:hover a {
+  box-shadow: 5px 5px var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.burguer-menu {
+  box-shadow: 5px 5px var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+* {
+  --color-primary: #c1121f;
+}
