@@ -1,17 +1,26 @@
-const apir = process.env.apir;
+
+const apir = "http://localhost:8000/api/estados";
+
+function updateEnergyBar(pct) {
+  const fill = document.getElementById("energy-fill");
+  if (fill) fill.style.width = `${Math.min(pct, 100)}%`;
+}
+
 function sumar() {
   let contadorNum = 0.0;
   let contadorTexto = document.getElementById("contador");
   getValue()
     .then((d) => {
-      contadorNum = (parseFloat(d) + 0.1).toFixed(2);
+      contadorNum = (parseFloat(d) + .1).toFixed(2);
       contadorTexto.innerText = `${contadorNum}%`;
+      updateEnergyBar(contadorNum);
       if (typeof contadorNum == "string") changeValue(contadorNum);
-      let gris = Math.floor((contadorNum / 100) * 255);
-      document.body.style.background = `rgb(${gris}, ${gris}, ${gris})`;
+      // Dark → light psychic wash (0=black 100=near-white, stays slightly warm)
+      let v = Math.floor((contadorNum / 100) * 220);
+      document.body.style.background = `rgb(${v}, ${Math.floor(v * 0.95)}, ${Math.floor(v * 0.85)})`;
       let titulo = document.getElementsByClassName("fondo");
       for (let i of titulo) {
-        i.style.background = `rgb(${gris}, ${gris}, ${gris})`;
+        i.style.background = `rgb(${v}, ${Math.floor(v * 0.95)}, ${Math.floor(v * 0.85)})`;
       }
       if (contadorNum >= 99.99) {
         explosion();
@@ -19,7 +28,7 @@ function sumar() {
     })
     .catch(() => {
       alert("Something go wrong");
-      });
+    });
 }
 async function getValue() {
   try {
@@ -62,26 +71,33 @@ async function changeValue(v) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  getValue().then(
-    (data) => (document.getElementById("contador").textContent = `${data}%`),
-  );
+  getValue().then((data) => {
+    document.getElementById("contador").textContent = `${data}%`;
+    updateEnergyBar(parseFloat(data));
+  });
 });
 
 function explosion() {
   document.body.classList.add("temblar");
   document.getElementById("contador").innerText = "???%";
+  updateEnergyBar(100);
 
   setTimeout(() => {
     document.body.classList.remove("temblar");
-    document.body.style.background = "white";
-    document.getElementById("contador").innerText = "0%";
-    changeValue(0);
+    // White psychic flash
+    document.body.style.background = "#fff";
+    document.body.style.transition = "background 0.1s";
+
     setTimeout(() => {
-      document.body.style.background = "#000";
+      document.getElementById("contador").innerText = "0%";
+      updateEnergyBar(0);
+      changeValue(0);
+      document.body.style.transition = "background 1s ease";
+      document.body.style.background = "#050505";
       let titulo = document.getElementsByClassName("fondo");
       for (let i of titulo) {
-        i.style.background = "#000";
+        i.style.background = "#050505";
       }
-    }, 1000);
+    }, 600);
   }, 1500);
 }

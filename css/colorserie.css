@@ -1,21 +1,51 @@
-img {
-  box-shadow: 5px 5px var(--color-primary);
+* { --color-primary: #00bfff; --color-primary-rgb: 0, 191, 255; }
+
+/* Psychic blue atmosphere */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    rgba(0, 191, 255, 0.1) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: pageAura 5.5s ease-in-out infinite;
 }
 
-.title,
-.subtitle {
-  text-shadow: 5px 5px var(--color-primary);
+@keyframes pageAura {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+img {
+  box-shadow:
+    0 0 20px #00bfff,
+    0 0 55px rgba(0, 191, 255, 0.3),
+    4px 4px #00bfff;
+}
+
+.title, .subtitle {
+  text-shadow:
+    4px 4px #00bfff,
+    0 0 22px rgba(0, 191, 255, 0.6),
+    0 0 50px rgba(0, 191, 255, 0.2);
 }
 
 h1:hover a {
-  box-shadow: 5px 5px var(--color-primary);
-  border: 2px solid var(--color-primary);
-}
-.burguer-menu {
-  box-shadow: 5px 5px var(--color-primary);
-  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 25px #00bfff, 0 0 60px rgba(0,191,255,0.3);
+  border-color: #00bfff;
+  color: #00bfff;
+  text-shadow: 0 0 10px #00bfff;
 }
 
-* {
-  --color-primary: #00bfff;
+.burguer-menu {
+  box-shadow: 3px 3px #00bfff, 0 0 14px rgba(0,191,255,0.4);
+  border-color: rgba(0, 191, 255, 0.4) !important;
+}
+
+.commun_container {
+  border-left-color: #00bfff !important;
 }

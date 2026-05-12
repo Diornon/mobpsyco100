@@ -1,22 +1,51 @@
-img {
-  box-shadow: 5px 5px var(--color-primary);
+* { --color-primary: #6c5ce7; --color-primary-rgb: 108, 92, 231; }
+
+/* Page atmosphere */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 65% 25%,
+    rgba(108, 92, 231, 0.14) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: pageAura 5s ease-in-out infinite;
 }
 
-.title,
-.subtitle {
-  text-shadow: 5px 5px var(--color-primary);
+@keyframes pageAura {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+img {
+  box-shadow:
+    0 0 20px #6c5ce7,
+    0 0 55px rgba(108, 92, 231, 0.35),
+    4px 4px #6c5ce7;
+}
+
+.title, .subtitle {
+  text-shadow:
+    4px 4px #6c5ce7,
+    0 0 22px rgba(108, 92, 231, 0.55),
+    0 0 50px rgba(108, 92, 231, 0.2);
 }
 
 h1:hover a {
-  box-shadow: 5px 5px var(--color-primary);
-  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 25px #6c5ce7, 0 0 60px rgba(108,92,231,0.3);
+  border-color: #6c5ce7;
+  color: #6c5ce7;
+  text-shadow: 0 0 10px #6c5ce7;
 }
 
 .burguer-menu {
-  box-shadow: 5px 5px var(--color-primary);
-  border: 2px solid var(--color-primary);
+  box-shadow: 3px 3px #6c5ce7, 0 0 14px rgba(108,92,231,0.4);
+  border-color: rgba(108, 92, 231, 0.4) !important;
 }
 
-* {
-  --color-primary: #6c5ce7;
+.commun_container {
+  border-left-color: #6c5ce7 !important;
 }

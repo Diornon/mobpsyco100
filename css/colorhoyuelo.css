@@ -1,21 +1,51 @@
-img {
-  box-shadow: 5px 5px var(--color-primary);
+* { --color-primary: #2aff8f; --color-primary-rgb: 42, 255, 143; }
+
+/* Spirit green atmosphere */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 35% 60%,
+    rgba(42, 255, 143, 0.1) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: pageAura 6s ease-in-out infinite;
 }
 
-.title,
-.subtitle {
-  text-shadow: 5px 5px var(--color-primary);
+@keyframes pageAura {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+img {
+  box-shadow:
+    0 0 20px #2aff8f,
+    0 0 55px rgba(42, 255, 143, 0.3),
+    4px 4px #2aff8f;
+}
+
+.title, .subtitle {
+  text-shadow:
+    4px 4px #2aff8f,
+    0 0 22px rgba(42, 255, 143, 0.6),
+    0 0 50px rgba(42, 255, 143, 0.2);
 }
 
 h1:hover a {
-  box-shadow: 5px 5px var(--color-primary);
-  border: 2px solid var(--color-primary);
-}
-.burguer-menu {
-  box-shadow: 5px 5px var(--color-primary);
-  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 25px #2aff8f, 0 0 60px rgba(42,255,143,0.3);
+  border-color: #2aff8f;
+  color: #2aff8f;
+  text-shadow: 0 0 10px #2aff8f;
 }
 
-* {
-  --color-primary: #2aff8f;
+.burguer-menu {
+  box-shadow: 3px 3px #2aff8f, 0 0 14px rgba(42,255,143,0.4);
+  border-color: rgba(42, 255, 143, 0.4) !important;
+}
+
+.commun_container {
+  border-left-color: #2aff8f !important;
 }
